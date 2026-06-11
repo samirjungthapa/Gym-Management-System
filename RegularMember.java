@@ -1,3 +1,7 @@
+/**
+ * Represents a Regular gym member with tiered plan pricing and upgrade eligibility.
+ * Regular members earn 5 loyalty points per attendance session.
+ */
 public class RegularMember extends GymMember {
     private final int attendanceLimit = 30;
     private boolean isEligibleForUpgrade;
@@ -43,6 +47,11 @@ public class RegularMember extends GymMember {
         }
     }
 
+    /**
+     * Upgrades the member's plan if they are eligible (30+ attendances).
+     * @param newPlan The target plan: "basic", "standard", or "deluxe"
+     * @return A message indicating the result of the upgrade attempt
+     */
     public String upgradePlan(String newPlan) {
         if (!isEligibleForUpgrade) {
             return "Not eligible for upgrade.";
@@ -59,6 +68,10 @@ public class RegularMember extends GymMember {
         return "Plan upgraded to " + newPlan + " successfully.";
     }
 
+    /**
+     * Reverts a Regular member's data to default state and records the removal reason.
+     * @param reason The reason for reverting/removing the member
+     */
     public void revertRegularMember(String reason) {
         resetMember();
         isEligibleForUpgrade = false;

@@ -1,3 +1,8 @@
+/**
+ * Represents a Premium gym member with a fixed charge, personal trainer support,
+ * and a 10% discount awarded upon completing full payment.
+ * Premium members earn 10 loyalty points per attendance session.
+ */
 public class PremiumMember extends GymMember {
     private final double premiumCharge = 50000.0;
     private String personalTrainer;
@@ -28,6 +33,11 @@ public class PremiumMember extends GymMember {
         }
     }
 
+    /**
+     * Records a payment towards the premium charge.
+     * @param amount The amount being paid
+     * @return A status message showing remaining balance or completion
+     */
     public String payDueAmount(double amount) {
         if (isFullPayment) {
             return "Payment already completed.";
@@ -43,6 +53,10 @@ public class PremiumMember extends GymMember {
         return "Payment of " + amount + " successful. Remaining amount: " + remainingAmount;
     }
 
+    /**
+     * Calculates a 10% discount if full payment has been completed.
+     * @return A message indicating whether a discount was applied
+     */
     public String calculateDiscount() {
         if (isFullPayment) {
             discountAmount = premiumCharge * 0.10;
