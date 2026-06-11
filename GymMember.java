@@ -1,3 +1,7 @@
+/**
+ * Abstract base class representing a gym member.
+ * Contains shared attributes and behaviour for all member types.
+ */
 public abstract class GymMember {
     protected int id;
     protected String name;
@@ -38,12 +42,15 @@ public abstract class GymMember {
     public double getLoyaltyPoints() { return loyaltyPoints; }
     public boolean isActiveStatus() { return activeStatus; }
 
+    /** Marks attendance for the member. Implementation varies by member type. */
     public abstract void markAttendance();
 
+    /** Activates the member's membership, allowing attendance to be marked. */
     public void activateMembership() {
         activeStatus = true;
     }
 
+    /** Deactivates the member's membership if currently active. */
     public void deactivateMembership() {
         if (activeStatus) {
             activeStatus = false;
