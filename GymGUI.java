@@ -4,6 +4,14 @@ import java.awt.event.*;
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Main GUI application for the Gym Management System.
+ * Provides a Swing-based interface to manage Regular and Premium gym members,
+ * track attendance, process payments, and persist member data to file.
+ *
+ * @author Samir Jung Thapa
+ * @version 1.0
+ */
 public class GymGUI extends JFrame {
     private ArrayList<GymMember> members = new ArrayList<>();
     
